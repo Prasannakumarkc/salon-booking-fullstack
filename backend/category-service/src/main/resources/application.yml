@@ -1,0 +1,33 @@
+
+
+server:
+  port: 5003
+
+
+spring:
+  config:
+    import: optional:classpath:application-secrets.yml
+  application:
+    name: category-service
+  jpa:
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: jdbc:mysql://localhost:3306/categorydb_yt
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8070/eureka/
+
+
+spring.jpa.show-sql: true
+
+

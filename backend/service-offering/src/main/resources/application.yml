@@ -1,0 +1,30 @@
+
+server:
+  port: 5004
+
+
+spring:
+  config:
+    import: optional:classpath:application-secrets.yml
+  application:
+    name: service-offering
+  jpa:
+    hibernate:
+      ddl-auto: update
+  datasource:
+    url: jdbc:mysql://localhost:3306/servicesdb_yt
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+spring.jpa.show-sql: true
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8070/eureka/
